@@ -1,0 +1,40 @@
+{
+  "name": "@factu360/mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Factu360 API",
+  "type": "module",
+  "main": "build/index.cjs",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs --out-dir build --clean --external @modelcontextprotocol/sdk,axios,cors,dotenv,express,zod && node -e \"require('fs').chmodSync('build/index.cjs', '755')\"",
+    "watch": "tsup src/index.ts --watch",
+    "start": "node build/index.cjs",
+    "dev": "TRANSPORT=sse tsx src/index.ts",
+    "dev:sse": "TRANSPORT=sse tsx src/index.ts",
+    "inspector": "npx @modelcontextprotocol/inspector npx tsx src/index.ts"
+  },
+  "keywords": [
+    "mcp",
+    "factu360",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "graphql": "^16.12.0",
+    "graphql-request": "^7.4.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "tsup": "^8.0.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
